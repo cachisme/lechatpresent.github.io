@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Condiciones de Vida en Marte</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f0f8ff;
+            color: #333;
+        }
+
+        .slides {
+            display: none;
+            text-align: center;
+            padding: 40px;
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            margin: 20px auto;
+            max-width: 1000px;
+        }
+
+        .slide img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 10px;
+            margin: 20px 0;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .slide h1, .slide h2, .slide h3 {
+            color: #2E8B57;
+        }
+
+        .slide h1 {
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+
+        .slide h2 {
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+
+        .slide h3 {
+            font-size: 1.5em;
+            margin-bottom: 10px;
+        }
+
+        .slide p {
+            font-size: 1.2em;
+            line-height: 1.6;
+            margin: 10px 0;
+        }
+
+        .slide ul, .slide ol {
+            text-align: left;
+            margin: 15px auto;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+
+        .slide li {
+            margin: 10px 0;
+        }
+
+        .slide table {
+            width: 80%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            font-size: 1.1em;
+        }
+
+        .slide th, .slide td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .slide th {
+            background-color: #2E8B57;
+            color: white;
+        }
+
+        .slide tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        .navigation {
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .navigation button {
+            background-color: #2E8B57;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 0 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+        }
+
+        .navigation button:hover {
+            background-color: #1E5B37;
+        }
+
+        .keyword {
+            background-color: #fffde7;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-weight: bold;
+        }
+
+        .ods-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 20px auto;
+        }
+
+        .ods-card {
+            background-color: white;
+            border: 1px solid #2E8B57;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px;
+            width: 30%;
+            min-width: 250px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .ods-card img {
+            width: 60px;
+            height: 60px;
+            margin-bottom: 10px;
+        }
+
+        .planet-grid {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 20px auto;
+        }
+
+        .planet-card {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px;
+            width: 200px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .planet-card img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 10px;
+        }
+
+        .stats-container {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 20px auto;
+        }
+
+        .stat-card {
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            padding: 15px;
+            margin: 10px;
+            width: 30%;
+            min-width: 200px;
+            text-align: center;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 20px;
+            background-color: white;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        .activity {
+            background-color: #f9f9f9;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px auto;
+            text-align: left;
+            max-width: 800px;
+        }
+
+        @media (max-width: 768px) {
+            .slide {
+                padding: 20px;
+            }
+
+            .slide h1 {
+                font-size: 1.8em;
+            }
+
+            .slide h2 {
+                font-size: 1.5em;
+            }
+
+            .ods-container, .planet-grid, .stats-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .ods-card, .planet-card, .stat-card {
+                width: 80%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Diapositiva 1: Portada -->
+    <div class="slides" id="slide1">
+        <h1>Condiciones de vida en Marte</h1>
+        <p>Proyecto: Misión Marte, ¿un nuevo hogar?</p>
+        <p>1.º de ESO</p>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/OSIRIS_Mars_true_color.jpg/800px-OSIRIS_Mars_true_color.jpg" alt="Marte">
+    </div>
+
+    <!-- Diapositiva 2: Introducción -->
+    <div class="slides" id="slide2">
+        <h2>¿Podríamos vivir en Marte?</h2>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/OSIRIS_Mars_true_color.jpg/800px-OSIRIS_Mars_true_color.jpg" alt="Marte" style="width: 60%;">
+        <p>En este proyecto <span class="keyword">STEM</span> exploraremos si <span class="keyword">Marte</span> podría ser un nuevo hogar para la humanidad.</p>
+        <p>Analizaremos las <span class="keyword">condiciones para la vida</span>, el <span class="keyword">viaje interestelar</span> y el <span class="keyword">papel de las plantas</span> en este desafío.</p>
+    </div>
+
+    <!-- Diapositiva 3: Comparación Tierra-Marte -->
+    <div class="slides" id="slide3">
+        <h2>Comparación Tierra vs. Marte</h2>
+        <p>Diferencias clave entre ambos planetas:</p>
+        <table>
+            <tr>
+                <th>Característica</th>
+                <th>Tierra</th>
+                <th>Marte</th>
+            </tr>
+            <tr>
+                <td>Distancia al Sol</td>
+                <td>149.6 millones de km</td>
+                <td>227.9 millones de km</td>
+            </tr>
+            <tr>
+                <td>Temperatura media</td>
+                <td>15°C</td>
+                <td>-63°C</td>
+            </tr>
+            <tr>
+                <td>Atmósfera</td>
+                <td>78% N₂, 21% O₂</td>
+                <td>95% CO₂, 2.7% N₂</td>
+            </tr>
+            <tr>
+                <td>Gravedad</td>
+                <td>9.8 m/s²</td>
+                <td>3.7 m/s²</td>
+            </tr>
+            <tr>
+                <td>Presión atmosférica</td>
+                <td>1013 hPa</td>
+                <td>6 hPa</td>
+            </tr>
+            <tr>
+                <td>Agua líquida</td>
+                <td>Sí</td>
+                <td>No (solo hielo)</td>
+            </tr>
+        </table>
+        <div class="planet-grid">
+            <div class="planet-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/The_Earth_seen_from_Apollo_17.jpg/400px-The_Earth_seen_from_Apollo_17.jpg" alt="Tierra">
+                <h3>Tierra</h3>
+            </div>
+            <div class="planet-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/OSIRIS_Mars_true_color.jpg/400px-OSIRIS_Mars_true_color.jpg" alt="Marte">
+                <h3>Marte</h3>
+            </div>
+        </div>
+    </div>
+
+    <!-- Diapositiva 4: Atmósfera y Clima -->
+    <div class="slides" id="slide4">
+        <h2>Atmósfera y Clima</h2>
+        <p>¿Por qué es tan diferente?</p>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8e/Atmosphere_layers-es.svg/800px-Atmosphere_layers-es.svg.png" alt="Capas de la atmósfera" style="width: 70%;">
+        <p>La <span class="keyword">atmósfera terrestre</span> protege de la radiación y permite la vida.</p>
+        <p>La <span class="keyword">atmósfera marciana</span> es muy delgada (95% CO₂) y no bloquea la radiación solar.</p>
+        <p><span class="keyword">Clima extremo:</span> Temperaturas entre -125°C y 20°C, tormentas de polvo globales.</p>
+    </div>
+
+    <!-- Diapositiva 5: Organismos Extremófilos -->
+    <div class="slides" id="slide5">
+        <h2>Organismos Extremófilos</h2>
+        <p>Vida en condiciones extremas:</p>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Deinococcus_radiodurans.jpg/800px-Deinococcus_radiodurans.jpg" alt="Deinococcus radiodurans" style="width: 50%;">
+        <p><span class="keyword">Extremófilos:</span> Organismos que viven en condiciones extremas (ej.: <em>Deinococcus radiodurans</em>).</p>
+        <p><span class="keyword">Ejemplos en la Tierra:</span></p>
+        <ul>
+            <li>Bacterias en fuentes termales (80°C).</li>
+            <li>Organismos en lagos ácidos o hielo antártico.</li>
+        </ul>
+        <p><strong>Pregunta:</strong> ¿Podrían sobrevivir en Marte?</p>
+    </div>
+
+    <!-- Diapositiva 6: Datos de Perseverance -->
+    <div class="slides" id="slide6">
+        <h2>Datos de la Misión Perseverance</h2>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1f/Perseverance_Rover_-_20200730.png/800px-Perseverance_Rover_-_20200730.png" alt="Perseverance Rover" style="width: 70%;">
+        <p><strong>Lanzamiento:</strong> 30 de julio de 2020.</p>
+        <p><strong>Aterrizaje:</strong> 18 de febrero de 2021 en el cráter Jezero.</p>
+        <p><strong>Objetivos:</strong></p>
+        <ul>
+            <li>Buscar señales de vida microbiana antigua.</li>
+            <li>Estudiar la geología y el clima de Marte.</li>
+            <li>Probar tecnologías para futuras misiones humanas (ej.: <span class="keyword">MOXIE</span>).</li>
+        </ul>
+    </div>
+
+    <!-- Diapositiva 7: MOXIE -->
+    <div class="slides" id="slide7">
+        <h2>MOXIE: Oxígeno en Marte</h2>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/MOXIE_instrument.jpg/800px-MOXIE_instrument.jpg" alt="MOXIE" style="width: 50%;">
+        <p><strong>MOXIE</strong> (Mars Oxygen In-Situ Resource Utilization Experiment):</p>
+        <p>Convierte <span class="keyword">CO₂</span> de la atmósfera marciana en <span class="keyword">oxígeno (O₂)</span>.</p>
+        <p><strong>Primer éxito:</strong> Abril de 2021 (produjo 5.4 gramos de O₂).</p>
+        <p><strong>Importancia:</strong> Podría usarse para respiración humana y combustible de cohetes.</p>
+    </div>
+
+    <!-- Diapositiva 8: Desafíos para la Vida Humana -->
+    <div class="slides" id="slide8">
+        <h2>Desafíos para la Vida Humana en Marte</h2>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3f/Mars_colony_concept_art.jpg/800px-Mars_colony_concept_art.jpg" alt="Colonia en Marte" style="width: 70%;">
+        <p><strong>Problemas:</strong></p>
+        <ul>
+            <li><span class="keyword">Atmósfera irrespirable</span> (95% CO₂).</li>
+            <li><span class="keyword">Radiación solar</span> (sin campo magnético).</li>
+            <li><span class="keyword">Temperaturas extremas</span> (hasta -125°C).</li>
+            <li><span class="keyword">Falta de agua líquida</span> en la superficie.</li>
+            <li><span class="keyword">Baja gravedad</span> (38% de la terrestre).</li>
+        </ul>
+        <p><strong>Soluciones propuestas:</strong></p>
+        <ul>
+            <li>Invernaderos cerrados para cultivar alimentos.</li>
+            <li>Trajes espaciales con protección contra la radiación.</li>
+            <li>Colonias subterráneas para evitar el frío y la radiación.</li>
+        </ul>
+    </div>
+
+    <!-- Diapositiva 9: Debate Ético -->
+    <div class="slides" id="slide9">
+        <h2>Debate Ético</h2>
+        <p>¿Deberíamos colonizar Marte?</p>
+        <div class="ods-container">
+            <div class="ods-card">
+                <h3>✅ A favor</h3>
+                <ul>
+                    <li>Avance científico y tecnológico.</li>
+                    <li>Supervivencia de la humanidad.</li>
+                    <li>Oportunidad de descubrir nuevas formas de vida.</li>
+                </ul>
+            </div>
+            <div class="ods-card">
+                <h3>❌ En contra</h3>
+                <ul>
+                    <li>Riesgo de contaminar Marte con microorganismos terrestres.</li>
+                    <li>Costo económico elevado.</li>
+                    <li>¿Deberíamos resolver problemas en la Tierra primero?</li>
+                </ul>
+            </div>
+        </div>
+        <p><strong>Conexión con los ODS:</strong></p>
+        <div class="ods-container">
+            <div class="ods-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/64/Sustainable_Development_Goal_11.svg/200px-Sustainable_Development_Goal_11.svg.png" alt="ODS 11">
+                <h3>ODS 11</h3>
+                <p>Ciudades y comunidades sostenibles.</p>
+            </div>
+            <div class="ods-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Sustainable_Development_Goal_12.svg/200px-Sustainable_Development_Goal_12.svg.png" alt="ODS 12">
+                <h3>ODS 12</h3>
+                <p>Producción y consumo responsables.</p>
+            </div>
+            <div class="ods-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Sustainable_Development_Goal_13.svg/200px-Sustainable_Development_Goal_13.svg.png" alt="ODS 13">
+                <h3>ODS 13</h3>
+                <p>Acción por el clima.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Diapositiva 10: Conclusiones -->
+    <div class="slides" id="slide10">
+        <h2>Conclusiones</h2>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/6a/Mars_Colony_Concept.jpg/800px-Mars_Colony_Concept.jpg" alt="Colonia marciana" style="width: 70%;">
+        <p>¿Es posible la vida en Marte?</p>
+        <ul>
+            <li><strong>Actualidad:</strong> No es posible sin tecnología avanzada.</li>
+            <li><strong>Futuro cercano:</strong> Misiones robóticas (como Perseverance) siguen explorando.</li>
+            <li><strong>Futuro lejano:</strong> Colonias humanas podrían ser viables con:</li>
+            <ul>
+                <li>Tecnología para producir oxígeno y agua.</li>
+                <li>Protección contra la radiación y el frío.</li>
+                <li>Cultivos en invernaderos.</li>
+            </ul>
+            <li><strong>Marte como "Plan B":</strong> Un posible refugio para la humanidad.</li>
+        </ul>
+    </div>
+
+    <!-- Diapositiva 11: Actividad Final -->
+    <div class="slides" id="slide11">
+        <h2>Actividad Final: Diseña tu Colonia en Marte</h2>
+        <div class="activity">
+            <p><strong>Trabajo en grupos (15 minutos):</strong></p>
+            <ol>
+                <li>Diseña una colonia en Marte que incluya:</li>
+                <ul>
+                    <li>Sistema de producción de oxígeno y agua.</li>
+                    <li>Protección contra la radiación y el frío.</li>
+                    <li>Zonas de cultivo para alimentos.</li>
+                </ul>
+                <li>Presenta tu diseño al resto de la clase.</li>
+            </ol>
+            <p><strong>Ejemplo:</strong></p>
+            <ul>
+                <li><strong>Energía:</strong> Paneles solares + generadores nucleares.</li>
+                <li><strong>Oxígeno:</strong> Usar MOXIE o plantas en invernaderos.</li>
+                <li><strong>Agua:</strong> Extraerla del hielo subterráneo.</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Diapositiva 12: Cierre -->
+    <div class="slides" id="slide12">
+        <h1>¡Gracias!</h1>
+        <p>Misión Marte: ¿Un nuevo hogar?</p>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/02/OSIRIS_Mars_true_color.jpg/800px-OSIRIS_Mars_true_color.jpg" alt="Marte" style="width: 60%;">
+        <p>Hemos aprendido sobre las condiciones de Marte y los desafíos para la vida.</p>
+        <p><strong>Reflexión final:</strong> ¿Crees que la humanidad logrará vivir en Marte algún día?</p>
+        <p>¡El futuro está en nuestras manos! 🚀</p>
+    </div>
+
+    <!-- Navegación -->
+    <div class="navigation">
+        <button onclick="plusSlides(-1)">Anterior</button>
+        <button onclick="plusSlides(1)">Siguiente</button>
+    </div>
+
+    <script>
+        let slideIndex = 1;
+        showSlides(slideIndex);
+
+        function plusSlides(n) {
+            showSlides(slideIndex += n);
+        }
+
+        function showSlides(n) {
+            let i;
+            const slides = document.getElementsByClassName("slides");
+            if (n > slides.length) { slideIndex = 1; }
+            if (n < 1) { slideIndex = slides.length; }
+            for (i = 0; i < slides.length; i++) {
+                slides[i].style.display = "none";
+            }
+            slides[slideIndex - 1].style.display = "block";
+        }
+    </script>
+</body>
+</html>
